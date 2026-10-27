@@ -17,11 +17,12 @@ import {
 
 export function UserDropdownMenu() {
   const { user, signOut } = useAuth();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const email = user?.email ?? "";
+  const isDark = (theme ?? resolvedTheme) === "dark";
 
   async function toggleTheme() {
-    const next = resolvedTheme === "dark" ? "light" : "dark";
+    const next = isDark ? "light" : "dark";
     setTheme(next);
     try {
       await updateProfileTheme(next);
@@ -59,8 +60,8 @@ export function UserDropdownMenu() {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => void toggleTheme()}>
-          {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          <span>{resolvedTheme === "dark" ? "Light mode" : "Dark mode"}</span>
+          {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          <span>{isDark ? "Light mode" : "Dark mode"}</span>
         </DropdownMenuItem>
 
         <DropdownMenuSeparator />

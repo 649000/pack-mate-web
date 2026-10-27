@@ -33,8 +33,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t&&t!=="light"&&t!=="dark"){localStorage.setItem("theme","light")}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col text-base text-foreground bg-background">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          themes={["light", "dark"]}
+        >
           <AuthProvider>
             <ThemeSync />
             {children}

@@ -17,10 +17,12 @@ const navItems = [
 ];
 
 const Header = () => {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const mounted = useIsMounted();
+
+  const isDark = (theme ?? resolvedTheme) === "dark";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -82,12 +84,10 @@ const Header = () => {
               variant="ghost"
               size="icon"
               className="text-muted-foreground hover:text-foreground"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              aria-label={
-                resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"
-              }
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
             >
-              {resolvedTheme === "dark" ? (
+              {isDark ? (
                 <Sun className="size-4" aria-hidden="true" />
               ) : (
                 <Moon className="size-4" aria-hidden="true" />

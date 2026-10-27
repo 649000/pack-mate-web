@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ShareLink, Trip } from "@/lib/types";
 
 vi.mock("@/lib/data", () => ({
@@ -41,8 +41,14 @@ const activeLink: ShareLink = {
 };
 
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-09-20T00:00:00.000Z"));
   vi.clearAllMocks();
   vi.mocked(data.listTrips).mockResolvedValue([trip]);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe("SharesView", () => {
