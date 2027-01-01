@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2027-01-02
+goal: Make the static and dynamic analysis rules in AGENTS.md true in CI
+skip_specs: true
