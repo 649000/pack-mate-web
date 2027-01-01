@@ -59,6 +59,8 @@ jobs:
         run: npx supabase start
       - name: Rebuild schema from migrations
         run: npx supabase db reset
+      - name: Lint local schema
+        run: npx supabase db lint --local --fail-on error
       - run: npm run test:integration
       - name: Stop local Supabase stack
         if: always()
@@ -77,6 +79,16 @@ jobs:
       - name: Dependency review
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Dependency audit (report only)
+        # Non-blocking: the current dependencies have known high and critical advisories
+        # (notably next 16.0.0 to 16.4.4). Remove continue-on-error once they are fixed.
+        continue-on-error: true
+        run: npm run check:audit
 
   codeql:
     runs-on: ubuntu-latest
