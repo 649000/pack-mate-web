@@ -10,3 +10,4 @@ openspec
 supabase
 *.md
 .env*
+graphify-out

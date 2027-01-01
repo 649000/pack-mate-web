@@ -21,7 +21,10 @@ test("theme toggle on live site", async ({ page }) => {
   await page.waitForLoadState("networkidle");
 
   console.log("Live initial html class:", await page.locator("html").getAttribute("class"));
-  console.log("Live initial localStorage:", await page.evaluate(() => localStorage.getItem("theme")));
+  console.log(
+    "Live initial localStorage:",
+    await page.evaluate(() => localStorage.getItem("theme")),
+  );
 
   const toggleBtn = page.getByRole("button", { name: /switch to dark theme/i });
   const isVisible = await toggleBtn.isVisible();
@@ -30,8 +33,14 @@ test("theme toggle on live site", async ({ page }) => {
   if (isVisible) {
     await toggleBtn.click();
     console.log("Live after click html class:", await page.locator("html").getAttribute("class"));
-    console.log("Live after click localStorage:", await page.evaluate(() => localStorage.getItem("theme")));
-    console.log("Live body bg:", await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor));
+    console.log(
+      "Live after click localStorage:",
+      await page.evaluate(() => localStorage.getItem("theme")),
+    );
+    console.log(
+      "Live body bg:",
+      await page.evaluate(() => window.getComputedStyle(document.body).backgroundColor),
+    );
   } else {
     const allButtons = await page.getByRole("button").all();
     for (const b of allButtons) {
@@ -41,4 +50,3 @@ test("theme toggle on live site", async ({ page }) => {
 
   console.log("Live console logs:", consoleLogs);
 });
-
