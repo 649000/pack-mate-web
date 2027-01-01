@@ -141,7 +141,7 @@ UI should reflect the user's mental model, not the database. Users think "I need
 * Do not log access tokens, passwords or personal information.
 * Use least privilege for Firebase and Supabase resources.
 * `.env.example` holds placeholders only. Never commit real `.env*` files.
-* CodeQL, Gitleaks and dependency review block merges. Semgrep and the ZAP baseline scan are non-blocking until their findings are reviewed. Current status is in [docs/ci-and-environments.md](docs/ci-and-environments.md).
+* CodeQL, Gitleaks, dependency review and `npm run check:audit` block merges. Semgrep and the ZAP baseline scan are non-blocking. Current status is in [docs/ci-and-environments.md](docs/ci-and-environments.md).
 
 ## Testing
 

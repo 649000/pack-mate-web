@@ -182,7 +182,7 @@ Every table is protected by Row Level Security. Ownership is derived from the au
 
 Deployment is fully automated by GitHub Actions in `.github/workflows/pipeline.yml`. Developers do not deploy from a local machine.
 
-1. On every pull request and on pushes to `develop`, the pipeline runs type-check, lint and formatting, unit tests with coverage, integration tests against an ephemeral Supabase stack, the build, the bundle secret check, secret scanning, dependency review, CodeQL and end-to-end tests.
+1. On every pull request and on pushes to `develop`, the pipeline runs type-check, lint and formatting, unit tests with coverage, integration tests against an ephemeral Supabase stack, the build, the bundle secret check, secret scanning, dependency review, the production dependency audit, CodeQL and end-to-end tests.
 2. On `develop`, the pipeline detects migration changes and applies them to the dev environment.
 3. On `develop`, Firebase Hosting and Firebase Functions are deployed to the dev environment from the build artifact.
 4. A smoke test verifies the Firebase-to-Supabase identity bridge on dev and cleans up after itself, followed by the authenticated end-to-end flow.

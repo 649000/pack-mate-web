@@ -18,12 +18,12 @@ Until production exists, merges to `main` run CI but do not deploy.
 | Job | Blocks merge | Purpose |
 | :--- | :--- | :--- |
 | `typecheck`, `lint`, `unit`, `integration`, `build`, `e2e` | Yes | Core checks |
-| `security` | Yes | Gitleaks secret scan and dependency review. Also runs `npm run check:audit`, report only |
+| `security` | Yes | Gitleaks secret scan, dependency review, and `npm run check:audit` (high and critical advisories, including dev dependencies) |
 | `codeql` | Yes | Static analysis (JavaScript and TypeScript) |
 | `semgrep` | No | Static analysis for insecure patterns. Passes with no findings. Non-blocking by policy until it has run clean for a while |
-| `zap-baseline` | No | ZAP baseline scan of the local static build. Scans about 31 URLs. Reports six warning types and never fails on alerts |
+| `zap-baseline` | No | ZAP baseline scan of the local static build, served with the `firebase.json` headers. Scans about 31 URLs. Never fails on alerts |
 | `migrate` | Yes, on `develop` | Applies migrations to the `dev` Supabase project when `supabase/migrations/` changes |
-| `deploy` | Yes, on `develop` | Deploys hosting and functions to `dev`, then runs the smoke test and the authenticated end-to-end test |
+| `deploy` | Yes, on `develop` | Deploys hosting, then functions with the pinned Firebase CLI, then runs the smoke test and the authenticated end-to-end test |
 
 ## Branch rules
 
@@ -45,9 +45,9 @@ Nothing is stored at repository level. Each environment holds its own values.
 ## Known gaps
 
 - The build reads the defaults in `lib/public-config.ts`, not the environment's variables. Those defaults point at the dev projects, so production builds need fixing before production exists.
-- `npm run check:audit` reports 2 critical and 8 high advisories in production dependencies. The critical ones are in `next` 16.0.0 to 16.4.4, and fixing them needs a Next.js upgrade. The step is report-only until then.
-- ZAP reports six header warnings: missing anti-clickjacking header, `X-Content-Type-Options`, Content Security Policy, cacheable content, Permissions-Policy and Cross-Origin-Embedder-Policy. Adding headers in `firebase.json` is the fix, but a strict CSP can break Google sign-in, so it needs testing first.
-- `w9jds/firebase-action` is a third-party action that deploys Functions with the service account. Replacing it with the Firebase CLI is not yet done.
+- The CSP in `firebase.json` allows `'unsafe-inline'` scripts, because the Next.js static export inlines its bootstrap scripts. A nonce or hash policy needs a different hosting setup. The policy was checked against the local build, but not against the Google sign-in popup, so test that on `dev` after the next deploy.
+- ZAP has not been re-run since the headers were added, so its six header warnings may still appear until the next scheduled run confirms the fix.
+- Functions deploy with `firebase-tools` pinned to `15.29.0` in the workflow. Update that version deliberately.
 - Actions are pinned to commit SHAs, so they will not update automatically. Nothing is set up to keep them current.
 
 ## Setting up production

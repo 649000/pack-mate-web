@@ -84,10 +84,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Dependency audit (report only)
-        # Non-blocking: the current dependencies have known high and critical advisories
-        # (notably next 16.0.0 to 16.4.4). Remove continue-on-error once they are fixed.
-        continue-on-error: true
+      - name: Dependency audit
         run: npm run check:audit
 
   codeql:
@@ -246,11 +243,15 @@ jobs:
           projectId: ${{ vars.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
           channelId: live
       - name: Deploy functions
-        uses: w9jds/firebase-action@1e119a521bc08f3473e7c7b882df84924449f283 # master
-        with:
-          args: deploy --only functions --force
         env:
-          GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ vars.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+        run: |
+          key_file="$RUNNER_TEMP/firebase-service-account.json"
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s' "$FIREBASE_SA_JSON" > "$key_file"
+          export GOOGLE_APPLICATION_CREDENTIALS="$key_file"
+          npx --yes firebase-tools@15.29.0 deploy --only functions --force --non-interactive --project "$FIREBASE_PROJECT_ID"
       - name: Verify live backend (smoke)
         run: npm run test:smoke
       - name: Authenticated end-to-end (live)
