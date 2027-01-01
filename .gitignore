@@ -59,3 +59,5 @@ next-env.d.ts
 
 # stitch design tool export
 /.stitch
+# claude code local settings
+.claude/settings.local.json

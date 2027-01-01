@@ -17,6 +17,19 @@ The core concept is:
 
 The product should remain simple and consumer-focused. Do not introduce enterprise concepts unless explicitly requested.
 
+## Commands
+
+Run from the repository root. Node 24 and npm are required.
+
+* Daily loop: `npm run dev` for the app, `npm run verify` before every commit (typecheck, lint, format check, unit tests, build, bundle check).
+* Unit tests: `npm test`. Coverage: `npm run test:coverage`.
+* Database: `npm run supabase:start` first, then `npm run test:integration`. Run it after any migration, RLS or data-access change. `npm run supabase:reset` rebuilds the local schema from migrations.
+* End-to-end: `npm run test:e2e` after UI changes. Authenticated flows need `E2E_AUTH=1` and run only against the deployed backend.
+* Never run `firebase deploy`. Deployment happens in GitHub Actions.
+* Reference for Next.js 16 APIs: `node_modules/next/dist/docs/`. Read it before writing Next.js code.
+
+Claude Code hooks (`.claude/hooks/`) format and lint each edited file, and block edits to generated output, `.env*` files and applied migrations. Do not work around them. Add a new migration instead of editing an existing one.
+
 ## Product Principles
 
 1. **Simple by default**
