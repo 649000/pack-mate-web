@@ -1,17 +1,17 @@
 # Graph Report - pack-mate-web  (2027-01-01)
 
 ## Corpus Check
-- 857 files · ~587,958 words
+- 857 files · ~588,210 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .toml 2, .example 1)
+- Unclassified: 13 file(s) not represented in the graph (top: (none) 8, .toml 2, .example 1)
 
 ## Summary
-- 6444 nodes · 9588 edges · 719 communities (463 shown, 256 thin omitted)
+- 6445 nodes · 9589 edges · 709 communities (453 shown, 256 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 190 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `87f7244f`
+- Built from commit: `91090f6c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,11 +64,11 @@
 - React View Transitions
 - helpers.ts
 - Self-Hosting Next.js
-- data.test.ts
+- duplicateBag
 - Self-Hosting Next.js
 - SignInPage
-- currentUser
-- personal-info-card.tsx
+- AccountCard
+- react
 - scripts
 - authenticated.spec.ts
 - ADDED Requirements
@@ -126,7 +126,7 @@
 - Bundling
 - 5. Re-render Optimization
 - Quick Reference
-- data-card.tsx
+- command.tsx
 - Firebase Authentication Web SDK
 - ⛔️ CRITICAL RULE: NO INLINE INITIALIZATION ⛔️
 - Firestore Indexes Reference
@@ -226,7 +226,7 @@
 - React Composition Patterns
 - React Best Practices
 - Sections
-- app/layout.tsx
+- auth-provider.tsx
 - Cloud Firestore on Android (Kotlin)
 - Async Params and SearchParams
 - Functions
@@ -301,12 +301,12 @@
 - Frontend Design
 - Detection Rules
 - Runtime Selection
-- 1. Eliminating Waterfalls
+- export-pdf-dialog.test.tsx
 - 2. Bundle Size Optimization
-- UserProfile
-- .getBoundingClientRect
+- 2026-09-20-destination-facts/tasks.md
+- 2026-09-15-find-items/tasks.md
 - Common Patterns
-- sign-in/page.test.tsx
+- Transition Types
 - Flutter Setup for Firebase AI Logic
 - Firebase AI Logic Basics
 - Core Capabilities
@@ -321,7 +321,6 @@
 - Runtime Selection
 - 1. Eliminating Waterfalls
 - 2. Bundle Size Optimization
-- Common Patterns
 - changes
 - 2026-09-14-packing-list-foundation/proposal.md
 - 2026-09-14-quality-and-delivery/proposal.md
@@ -367,8 +366,6 @@
 - Supabase Postgres Best Practices
 - Sections
 - React View Transitions Skill
-- addBagItem
-- validateEmail
 - App Check Debug Tokens for Local Development & CI/CD
 - Workflow
 - Firebase Local Environment Setup
@@ -379,13 +376,11 @@
 - Sections
 - React View Transitions Skill
 - migrate
-- category-icons.ts
 - Requirement: User can link a social sign-in provider
 - 2026-09-17-add-library-search/proposal.md
 - 2026-09-17-add-library-search/tasks.md
 - Requirement: Validate packing list name length
 - Requirement: Validate trip name length
-- 2026-09-23-library-quick-actions/proposal.md
 - Requirement: Add an item to a trip from the library
 - Requirement: Records are scannable through imagery, icons and status
 - Requirement: Record item weight
@@ -395,13 +390,10 @@
 - Antigravity Setup
 - Recommended Method: Using Plugins
 - Cursor Setup
-- 8. Advanced Patterns
 - Web Interface Guidelines
 - Antigravity Setup
 - Recommended Method: Using Plugins
 - Cursor Setup
-- React Best Practices
-- 4. Client-Side Data Fetching
 - 8. Advanced Patterns
 - Web Interface Guidelines
 - 2026-09-17-add-library-picker-autocomplete/tasks.md
@@ -440,7 +432,6 @@
 - Prefer Statically Analyzable Paths
 - .claude/skills/vercel-react-best-practices/rules/server-hoist-static-io.md
 - deploy
-- 2026-09-15-item-weight-and-bag-limits/tasks.md
 - 2026-09-23-refine-trip-surfaces/proposal.md
 - 2026-09-23-sync-kinetic-surfaces/proposal.md
 - make-authenticated-e2e-quota-resilient/tasks.md
@@ -465,7 +456,6 @@
 - Requirement: Shared view shows the departure countdown
 - Requirement: View a shared packing list without signing in
 - guard-edit.sh
-- reset
 - 2026-09-23-show-entry-weight/tasks.md
 - Requirement: User can reach their account page
 - design-system Specification
@@ -705,6 +695,7 @@
 - postcss.config.mjs
 - 20260914010000_profiles.sql
 - 20260920010000_destination_facts.sql
+- CLAUDE.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 196 edges
@@ -719,69 +710,69 @@
 10. `Card()` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3.3 Avoid Shared Module State for Request Data` --references--> `currentUser()`  [INFERRED]
-  .agents/skills/vercel-react-best-practices/AGENTS.md → lib/account.ts
-- `Avoid Shared Module State for Request Data` --references--> `currentUser()`  [INFERRED]
-  .agents/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md → lib/account.ts
-- `3.3 Avoid Shared Module State for Request Data` --references--> `currentUser()`  [INFERRED]
-  .claude/skills/vercel-react-best-practices/AGENTS.md → lib/account.ts
-- `Avoid Shared Module State for Request Data` --references--> `currentUser()`  [INFERRED]
-  .claude/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md → lib/account.ts
-- `11. Password reset (added during implementation)` --references--> `sendPasswordReset()`  [INFERRED]
-  openspec/changes/archive/2026-09-15-add-user-account-page/tasks.md → lib/account.ts
+- `2. Data access and domain types` --references--> `DestinationFacts`  [INFERRED]
+  openspec/changes/archive/2026-09-20-destination-facts/tasks.md → lib/types.ts
+- `2. Item category icons` --references--> `ItemCategory`  [INFERRED]
+  openspec/changes/archive/2026-09-23-categorical-imagery/tasks.md → lib/types.ts
+- `Match client-side over the already-loaded lists` --references--> `searchEntries()`  [INFERRED]
+  openspec/changes/archive/2026-09-17-add-library-search/design.md → lib/packing.ts
+- `1. Shared matching` --references--> `searchEntries()`  [INFERRED]
+  openspec/changes/archive/2026-09-17-add-library-search/tasks.md → lib/packing.ts
+- `Risks / Trade-offs` --references--> `formatWeight()`  [INFERRED]
+  openspec/changes/archive/2026-09-15-item-weight-and-bag-limits/design.md → lib/weight.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (719 total, 256 thin omitted)
+## Communities (709 total, 256 thin omitted)
 
 ### Community 0 - "trip/page.tsx"
-Cohesion: 0.06
-Nodes (73): EntryGroup(), ExpandAll, SortableEntry(), TripPage(), TripView(), handleAddBag(), handleAddLibraryItem(), handleBulkPacked() (+65 more)
+Cohesion: 0.05
+Nodes (80): entry, trip, EntryGroup(), ExpandAll, SortableEntry(), TripView(), handleAddBag(), handleAddLibraryItem() (+72 more)
 
 ### Community 1 - "lib/types.ts"
-Cohesion: 0.06
-Nodes (64): entry, trip, item, params, trip, openDuplicate(), params, trip (+56 more)
+Cohesion: 0.11
+Nodes (45): categoryLabel(), rows, WeightByCategoryChart(), WeightSummary(), formatDates(), PackedIndicator(), SharedEntryGroup(), SharedEntryRow() (+37 more)
 
 ### Community 2 - "data-grid.test.tsx"
-Cohesion: 0.06
-Nodes (71): UserDropdownMenu(), toggleTheme(), Avatar(), AvatarFallback(), AvatarImage(), AvatarIndicator(), AvatarStatus(), avatarStatusVariants (+63 more)
+Cohesion: 0.07
+Nodes (64): UserDropdownMenu(), toggleTheme(), Avatar(), AvatarFallback(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink() (+56 more)
 
 ### Community 3 - "cn"
-Cohesion: 0.06
-Nodes (58): LibraryPicker(), close(), handleKeyDown(), select(), LibraryPickerOption, CategoryBadge(), CategoryIcon(), Badge() (+50 more)
+Cohesion: 0.05
+Nodes (63): LibraryPicker(), close(), handleKeyDown(), select(), LibraryPickerOption, Harness(), options, CategoryBadge() (+55 more)
 
 ### Community 4 - "20260914000000_packing_list_foundation.sql"
 Cohesion: 0.07
 Nodes (40): packmate.add_library_bag_to_trip(), packmate.add_library_item_to_trip(), packmate.reusable_bag_items, packmate.reusable_bags, packmate.reusable_items, packmate.trip_bags, packmate.trip_entries, packmate.trips (+32 more)
 
 ### Community 5 - "Button"
-Cohesion: 0.15
-Nodes (49): ResetPasswordPage(), AccountCard(), handleSendVerification(), ChangeEmailDialog(), ChangePasswordDialog(), DeleteAccountDialog(), LinkGoogleDialog(), ReauthField() (+41 more)
+Cohesion: 0.29
+Nodes (24): ChangeEmailDialog(), ChangePasswordDialog(), DeleteAccountDialog(), LinkGoogleDialog(), ReauthField(), UnlinkGoogleDialog(), useAuth(), ExportPdfDialog() (+16 more)
 
 ### Community 6 - "header.tsx"
 Cohesion: 0.08
-Nodes (44): Page(), BrowserFrame(), ChecklistPreview(), PreviewRow(), RowState, TripPreview(), CallToAction(), Comparison() (+36 more)
+Nodes (45): Page(), BrowserFrame(), ChecklistPreview(), PreviewRow(), RowState, TripPreview(), CallToAction(), Comparison() (+37 more)
 
 ### Community 7 - "bags/page.tsx"
-Cohesion: 0.09
-Nodes (46): BagsPage(), BagsView(), handleDelete(), handleDuplicate(), refresh(), HeadCell(), ItemSort, ItemsPage() (+38 more)
+Cohesion: 0.08
+Nodes (55): BagsPage(), BagsView(), handleAddContent(), handleDelete(), handleDuplicate(), handleRemoveContent(), refresh(), HeadCell() (+47 more)
 
 ### Community 8 - "rules.ts"
-Cohesion: 0.06
-Nodes (40): getTripSuggestions, renderComponent(), trip, countdownLabel(), TripCountdown(), combineSuggestions(), getTripSuggestions(), addAction() (+32 more)
+Cohesion: 0.08
+Nodes (31): getTripSuggestions, renderComponent(), trip, combineSuggestions(), getTripSuggestions(), addAction(), entryNames(), ESSENTIALS (+23 more)
 
 ### Community 9 - "SharesView"
-Cohesion: 0.05
+Cohesion: 0.06
 Nodes (48): formatDate(), SharesPage(), SharesView(), copy(), refresh(), regenerate(), revoke(), activeLink (+40 more)
 
 ### Community 10 - "react"
 Cohesion: 0.09
-Nodes (32): AppLayout(), Error(), NotFound(), metadata, SharePage(), PackingPreview(), PreviewGroup(), PreviewRow() (+24 more)
+Nodes (32): Error(), NotFound(), ResetPasswordPage(), PackingPreview(), PreviewGroup(), PreviewRow(), AppShell(), AuthLayout() (+24 more)
 
 ### Community 11 - "trips/page.tsx"
-Cohesion: 0.10
-Nodes (44): DashboardPage(), DashboardView(), formatDates(), isUpcoming(), NO_LIBRARY_ITEMS, startValue(), StatTile(), handleDeleteTrip() (+36 more)
+Cohesion: 0.08
+Nodes (50): DashboardPage(), DashboardView(), formatDates(), isUpcoming(), NO_LIBRARY_ITEMS, startValue(), StatTile(), countdownLabel() (+42 more)
 
 ### Community 12 - "package.json"
 Cohesion: 0.06
@@ -805,7 +796,7 @@ Nodes (41): bags Specification, Purpose, Requirement: A bag can carry an icon, R
 
 ### Community 17 - "dependencies"
 Cohesion: 0.05
-Nodes (41): dependencies, canvas-confetti@^1.9.3, class-variance-authority@^0.7.1, clsx@^2.1.1, cmdk@^1.1.1, @dnd-kit/core@^6.3.1, @dnd-kit/modifiers@^9.0.0, @dnd-kit/sortable@^10.0.0 (+33 more)
+Nodes (40): dependencies, canvas-confetti@^1.9.3, class-variance-authority@^0.7.1, clsx@^2.1.1, cmdk@^1.1.1, @dnd-kit/core@^6.3.1, @dnd-kit/modifiers@^9.0.0, @dnd-kit/sortable@^10.0.0 (+32 more)
 
 ### Community 18 - "Decisions"
 Cohesion: 0.05
@@ -816,8 +807,8 @@ Cohesion: 0.06
 Nodes (34): Agent Behaviour, API Principles, Architecture, Authentication, Backend, Bag, Coding Principles, Commands (+26 more)
 
 ### Community 20 - "@testing-library/react"
-Cohesion: 0.07
-Nodes (22): authState, bag, item, params, trip, accountMocks, searchParams, TOKEN (+14 more)
+Cohesion: 0.08
+Nodes (21): bag, item, params, trip, item, params, trip, params (+13 more)
 
 ### Community 21 - "Requirements"
 Cohesion: 0.06
@@ -828,8 +819,8 @@ Cohesion: 0.06
 Nodes (33): authentication Specification, Purpose, Requirement: Authenticated requests carry the authenticated role, Requirement: Data is scoped to the authenticated user, Requirement: Passwords meet a minimum length, Requirement: Sign-in collision is resolved by linking, Requirement: User can reset their password, Requirement: User can sign in (+25 more)
 
 ### Community 23 - "destination-info.tsx"
-Cohesion: 0.11
-Nodes (26): DestinationInfo(), Field(), PowerValue(), getDestinationFacts, US_FACTS, getDestinationFacts(), currencySymbol(), mocks (+18 more)
+Cohesion: 0.20
+Nodes (14): getDestinationFacts, US_FACTS, currencySymbol(), formatDifference(), US_ZONES, localTime(), matchZone(), referenceDate() (+6 more)
 
 ### Community 24 - "React View Transitions"
 Cohesion: 0.06
@@ -844,20 +835,20 @@ Cohesion: 0.06
 Nodes (31): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+23 more)
 
 ### Community 27 - "data.ts"
-Cohesion: 0.16
-Nodes (25): BagIcon, ItemDetails, TripInput, upsertProfile(), validateTrip(), Gender, ReusableBag, TripBag (+17 more)
+Cohesion: 0.13
+Nodes (30): CATEGORY_ICON_FALLBACK, CATEGORY_ICONS, categoryIcon(), ItemDetails, TripInput, upsertProfile(), validateItemDetails(), validateTrip() (+22 more)
 
 ### Community 28 - "SharedTrip"
-Cohesion: 0.06
-Nodes (28): PdfTrip, SharedTrip, Context, Country required, destination optional, Country stored as ISO 3166-1 alpha-2, shown by name, Database enforces both fields, Decisions, Destination lives on `trips`, not a child table (+20 more)
+Cohesion: 0.11
+Nodes (16): SharedTrip, Share payload gains the fields and bumps to `v: 2`, Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why (+8 more)
 
 ### Community 29 - "ADDED Requirements"
 Cohesion: 0.06
 Nodes (30): ADDED Requirements, Purpose, Requirement: Destination facts are read-only, Requirement: Destination facts exist for known countries, Requirement: Destination facts never block the packing list, Requirement: Show a trip's currency, Requirement: Show a trip's power requirements, Requirement: Show destination facts on the trip and shared views (+22 more)
 
 ### Community 30 - "vitest"
-Cohesion: 0.13
-Nodes (18): COUNTRIES, Country, COUNTRY_NAMES, countryName(), isCountryCode(), countryFlagUrl(), countryLabel(), parseArray() (+10 more)
+Cohesion: 0.11
+Nodes (19): COUNTRIES, Country, COUNTRY_NAMES, countryName(), isCountryCode(), countryFlagUrl(), countryLabel(), mocks (+11 more)
 
 ### Community 31 - "Requirement: End-to-end tests cover the UI"
 Cohesion: 0.07
@@ -868,16 +859,16 @@ Cohesion: 0.07
 Nodes (28): pdf-export Specification, Purpose, Requirement: Choose whether packed items are ticked, Requirement: Empty packing list produces a valid PDF, Requirement: Export a trip's packing list as a printable PDF, Requirement: PDF filename identifies the trip, Requirement: PDF omits images, links and descriptions, Requirement: PDF shows each entry's details (+20 more)
 
 ### Community 33 - "validateName"
-Cohesion: 0.13
-Nodes (27): handleSubmit(), handleSubmit(), handleAddAdHoc(), addAdHocEntry(), createBag(), createItem(), setEntryLocation(), updateBag() (+19 more)
+Cohesion: 0.18
+Nodes (24): handleSubmit(), handleSubmit(), handleAddAdHoc(), handleDuplicate(), handleSubmit(), addAdHocEntry(), addBagItem(), createBag() (+16 more)
 
 ### Community 34 - "ADDED Requirements"
 Cohesion: 0.07
 Nodes (27): ADDED Requirements, Purpose, Requirement: Choose whether packed items are ticked, Requirement: Empty packing list produces a valid PDF, Requirement: Export a trip's packing list as a printable PDF, Requirement: PDF filename identifies the trip, Requirement: PDF omits images, links and descriptions, Requirement: PDF shows each entry's details (+19 more)
 
 ### Community 35 - "trip-pdf.tsx"
-Cohesion: 0.11
-Nodes (20): defaultExporter(), BagGroupView(), downloadTripPdf(), EntryList(), EntryRow(), GroupHeader(), styles, render() (+12 more)
+Cohesion: 0.07
+Nodes (36): defaultExporter(), BagGroupView(), downloadTripPdf(), EntryList(), EntryRow(), GroupHeader(), styles, render() (+28 more)
 
 ### Community 36 - "Key Attributes"
 Cohesion: 0.08
@@ -900,12 +891,12 @@ Cohesion: 0.08
 Nodes (25): ADDED Requirements, MODIFIED Requirements, Purpose, REMOVED Requirements, Requirement: Authenticated app uses a consistent application shell, Requirement: Content surfaces use the theme component that fits the feature, Requirement: List surfaces support finding and organising records, Requirement: List surfaces support searching, sorting and filtering (+17 more)
 
 ### Community 41 - "React View Transitions"
-Cohesion: 0.08
-Nodes (25): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Core Concepts, Critical Placement Rule, CSS Pseudo-Elements, Full Compiled Document (+17 more)
+Cohesion: 0.07
+Nodes (28): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+20 more)
 
 ### Community 42 - "auth-provider.tsx"
-Cohesion: 0.13
-Nodes (16): AuthContext, AuthContextValue, AuthProvider(), isMfaRequiredError(), MfaRequiredError, mfaResolverFrom(), resolveMfaSignIn(), getFirebaseApp() (+8 more)
+Cohesion: 0.20
+Nodes (8): getFirebaseApp(), getFirebaseAuth(), candidate, defaults, parsed, publicConfig, publicConfigSchema, supabase
 
 ### Community 43 - "ADDED Requirements"
 Cohesion: 0.08
@@ -927,25 +918,25 @@ Nodes (19): stamp, token, base64url(), headers(), mintToken(), rest(), SCHEMA, S
 Cohesion: 0.09
 Nodes (22): Build-time vs Runtime, Docker Compose, Docker Deployment, Dockerfile, Environment Variables, Health Check Endpoint, Image Optimization, ISR and Cache Handlers (+14 more)
 
-### Community 48 - "data.test.ts"
-Cohesion: 0.11
-Nodes (20): handleDuplicate(), handleSubmit(), createTrip(), duplicateBag(), duplicateTrip(), getTrip(), setBagParent(), authState (+12 more)
+### Community 48 - "duplicateBag"
+Cohesion: 0.15
+Nodes (11): duplicateBag(), Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why, 1. Data (+3 more)
 
 ### Community 49 - "Self-Hosting Next.js"
 Cohesion: 0.09
 Nodes (22): Build-time vs Runtime, Docker Compose, Docker Deployment, Dockerfile, Environment Variables, Health Check Endpoint, Image Optimization, ISR and Cache Handlers (+14 more)
 
 ### Community 50 - "SignInPage"
-Cohesion: 0.15
-Nodes (17): SignInPage(), handleGoogle(), handleLinkSubmit(), handleMfaSubmit(), accountEmailFrom(), authFns, dataFns, state (+9 more)
+Cohesion: 0.12
+Nodes (20): SignInPage(), handleGoogle(), handleLinkSubmit(), handleMfaSubmit(), handleOpenChange(), handleSubmit(), reset(), accountEmailFrom() (+12 more)
 
-### Community 51 - "currentUser"
-Cohesion: 0.14
-Nodes (22): handleOpenChange(), handleSubmit(), reset(), handleBegin(), handleConfirm(), handleOpenChange(), handleRemove(), reset() (+14 more)
+### Community 51 - "AccountCard"
+Cohesion: 0.27
+Nodes (13): AccountCard(), handleSendVerification(), refreshVerification(), TwoFactorDialog(), handleConfirm(), handleOpenChange(), handleRemove(), handleSendVerification() (+5 more)
 
-### Community 52 - "personal-info-card.tsx"
-Cohesion: 0.19
-Nodes (18): GENDER_LABELS, ProfileForm(), handleSubmit(), DataGridPagination(), DataGridPaginationProps, Select(), SelectContent(), SelectContext (+10 more)
+### Community 52 - "react"
+Cohesion: 0.07
+Nodes (48): AccountPage(), AccountView(), refresh(), authState, AppLayout(), TripPage(), metadata, SharePage() (+40 more)
 
 ### Community 53 - "scripts"
 Cohesion: 0.09
@@ -980,8 +971,8 @@ Cohesion: 0.10
 Nodes (20): Async Patterns, Bundling, Data Patterns, Debug Tricks, Directives, Error Handling, File Conventions, Font Optimization (+12 more)
 
 ### Community 61 - "account.ts"
-Cohesion: 0.14
-Nodes (16): refreshVerification(), handleOpenChange(), handleSubmit(), reset(), buildExportPayload(), deleteAccount(), EXPORT_SCHEMA_VERSION, ExportPayload (+8 more)
+Cohesion: 0.09
+Nodes (37): handleSubmit(), handleOpenChange(), handleSubmit(), reset(), handleOpenChange(), handleSubmit(), reset(), handleOpenChange() (+29 more)
 
 ### Community 62 - "ADDED Requirements"
 Cohesion: 0.10
@@ -1012,8 +1003,8 @@ Cohesion: 0.11
 Nodes (18): Avoid Duplicate Fetches, Basic OG Image, Custom Fonts, Dynamic Metadata, Dynamic OG Image, File Naming, Important Rules, Important: Server Components Only (+10 more)
 
 ### Community 69 - "bag-icons.ts"
-Cohesion: 0.15
-Nodes (15): BAG_ICON_KEYS, BAG_ICON_LABELS, BAG_ICONS, bagIconLabel(), CATEGORY_BAG_ICON, isBagIcon(), resolveBagIconKey(), Context (+7 more)
+Cohesion: 0.13
+Nodes (15): BAG_ICON_KEYS, BAG_ICON_LABELS, BagIcon, bagIconLabel(), CATEGORY_BAG_ICON, isBagIcon(), validateBagIcon(), Context (+7 more)
 
 ### Community 70 - "Requirement: Filter entries by category"
 Cohesion: 0.11
@@ -1168,16 +1159,16 @@ Cohesion: 0.13
 Nodes (14): Bundle Analysis, Bundling, Common Problematic Packages, CSS Imports, Error Signs, Error Signs, ESM/CommonJS Issues, Migrating from Webpack to Turbopack (+6 more)
 
 ### Community 108 - "5. Re-render Optimization"
-Cohesion: 0.13
-Nodes (15): 5.10 Subscribe to Derived State, 5.11 Use Functional setState Updates, 5.12 Use Lazy State Initialization, 5.13 Use Transitions for Non-Urgent Updates, 5.14 Use useDeferredValue for Expensive Derived Renders, 5.15 Use useRef for Transient Values, 5.1 Calculate Derived State During Rendering, 5.2 Defer State Reads to Usage Point (+7 more)
+Cohesion: 0.09
+Nodes (20): 5.10 Subscribe to Derived State, 5.11 Use Functional setState Updates, 5.12 Use Lazy State Initialization, 5.13 Use Transitions for Non-Urgent Updates, 5.14 Use useDeferredValue for Expensive Derived Renders, 5.15 Use useRef for Transient Values, 5.1 Calculate Derived State During Rendering, 5.2 Defer State Reads to Usage Point (+12 more)
 
 ### Community 109 - "Quick Reference"
 Cohesion: 0.13
 Nodes (14): 1. Eliminating Waterfalls (CRITICAL), 2. Bundle Size Optimization (CRITICAL), 3. Server-Side Performance (HIGH), 4. Client-Side Data Fetching (MEDIUM-HIGH), 5. Re-render Optimization (MEDIUM), 6. Rendering Performance (MEDIUM), 7. JavaScript Performance (LOW-MEDIUM), 8. Advanced Patterns (LOW) (+6 more)
 
-### Community 110 - "data-card.tsx"
-Cohesion: 0.25
-Nodes (11): AccountPage(), AccountView(), refresh(), DataCard(), handleExport(), SettingRow(), CardHeading(), HexagonBadge() (+3 more)
+### Community 110 - "command.tsx"
+Cohesion: 0.17
+Nodes (11): ButtonArrowProps, Command(), CommandCheck(), CommandDialog(), CommandDialogProps, CommandGroup(), CommandInput(), CommandItem() (+3 more)
 
 ### Community 111 - "Firebase Authentication Web SDK"
 Cohesion: 0.13
@@ -1208,8 +1199,8 @@ Cohesion: 0.19
 Nodes (15): runs-on, steps, jobs, build, lint, typecheck, unit, runs-on (+7 more)
 
 ### Community 118 - "Decisions"
-Cohesion: 0.13
-Nodes (14): Accept volumetric abuse; do not build rate limiting, Context, Decisions, Goals / Non-Goals, Manual refresh instead of realtime or polling, Migration Plan, No backend; no link previews, One active link per trip; regenerate mints a new token (+6 more)
+Cohesion: 0.12
+Nodes (15): Accept volumetric abuse; do not build rate limiting, Context, Decisions, Goals / Non-Goals, Include share links in the data export, Manual refresh instead of realtime or polling, Migration Plan, No backend; no link previews (+7 more)
 
 ### Community 119 - "generate-destination-facts.mjs"
 Cohesion: 0.23
@@ -1224,8 +1215,8 @@ Cohesion: 0.14
 Nodes (10): Directives, Next.js Directive, React Directives, `'use cache'`, `'use client'`, `'use server'`, Quick Reference, Suspense Boundaries (+2 more)
 
 ### Community 122 - "7. JavaScript Performance"
-Cohesion: 0.14
-Nodes (14): 7.10 Hoist RegExp Creation, 7.11 Use flatMap to Map and Filter in One Pass, 7.12 Use Loop for Min/Max Instead of Sort, 7.13 Use Set/Map for O(1) Lookups, 7.14 Use toSorted() Instead of sort() for Immutability, 7.2 Build Index Maps for Repeated Lookups, 7.3 Cache Property Access in Loops, 7.4 Cache Repeated Function Calls (+6 more)
+Cohesion: 0.10
+Nodes (18): 7.10 Hoist RegExp Creation, 7.11 Use flatMap to Map and Filter in One Pass, 7.12 Use Loop for Min/Max Instead of Sort, 7.13 Use Set/Map for O(1) Lookups, 7.14 Use toSorted() Instead of sort() for Immutability, 7.1 Avoid Layout Thrashing, 7.2 Build Index Maps for Repeated Lookups, 7.3 Cache Property Access in Loops (+10 more)
 
 ### Community 123 - "Patterns and Guidelines"
 Cohesion: 0.14
@@ -1320,8 +1311,8 @@ Cohesion: 0.15
 Nodes (13): with, args, cache, channelId, fetch-depth, filters, firebaseServiceAccount, name (+5 more)
 
 ### Community 146 - "setTripPacked"
-Cohesion: 0.15
-Nodes (12): setTripPacked(), Context, Decisions, Goals / Non-Goals, Migration Plan, One `security invoker` function `set_trip_packed(p_trip_id, p_packed)`, Open Questions, Risks / Trade-offs (+4 more)
+Cohesion: 0.17
+Nodes (11): Context, Decisions, Goals / Non-Goals, Migration Plan, One `security invoker` function `set_trip_packed(p_trip_id, p_packed)`, Open Questions, Risks / Trade-offs, Scope is always the whole trip (+3 more)
 
 ### Community 147 - "ADDED Requirements"
 Cohesion: 0.15
@@ -1488,8 +1479,8 @@ Cohesion: 0.18
 Nodes (10): 1. Component Architecture (HIGH), 2. State Management (MEDIUM), 3. Implementation Patterns (MEDIUM), 4. React 19 APIs (MEDIUM), Full Compiled Document, How to Use, Quick Reference, React Composition Patterns (+2 more)
 
 ### Community 188 - "3. Server-Side Performance"
-Cohesion: 0.18
-Nodes (10): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Server Actions Like API Routes, 3.2 Avoid Duplicate Serialization in RSC Props, 3.3 Avoid Shared Module State for Request Data, 3.4 Cross-Request LRU Caching, 3.5 Hoist Static I/O to Module Level, 3.6 Minimize Serialization at RSC Boundaries, 3.7 Parallel Data Fetching with Component Composition (+2 more)
+Cohesion: 0.10
+Nodes (19): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Server Actions Like API Routes, 3.2 Avoid Duplicate Serialization in RSC Props, 3.3 Avoid Shared Module State for Request Data, 3.4 Cross-Request LRU Caching, 3.5 Hoist Static I/O to Module Level, 3.6 Minimize Serialization at RSC Boundaries, 3.7 Parallel Data Fetching with Component Composition (+11 more)
 
 ### Community 189 - "React Best Practices"
 Cohesion: 0.18
@@ -1508,8 +1499,8 @@ Cohesion: 0.18
 Nodes (10): 10. Configuration hygiene, 1. Unit testing, 2. UI testing, 3. Integration testing, 4. Build checks, 5. Component tests, 6. Formatting and static analysis, 7. Continuous integration (+2 more)
 
 ### Community 193 - "Decisions"
-Cohesion: 0.18
-Nodes (10): Add explicit nullable columns on both tables, not a JSONB blob, Decisions, Goals / Non-Goals, Image by URL only, Location label as a pure, path-ready helper, Migration Plan, Open Questions, Render description as text; render images with a plain `img` (+2 more)
+Cohesion: 0.17
+Nodes (11): Add explicit nullable columns on both tables, not a JSONB blob, Context, Decisions, Goals / Non-Goals, Image by URL only, Location label as a pure, path-ready helper, Migration Plan, Open Questions (+3 more)
 
 ### Community 194 - "Requirement: Record optional item details"
 Cohesion: 0.18
@@ -1520,8 +1511,8 @@ Cohesion: 0.18
 Nodes (10): ADDED Requirements, Requirement: Copy item details onto a trip, Requirement: Find an entry in a trip, Scenario: Add a bag with default contents, Scenario: Add an item with details to a trip, Scenario: Clearing the search, Scenario: Editing a trip entry's details does not change the library, Scenario: No matches (+2 more)
 
 ### Community 196 - "2026-09-15-harden-account-auth/design.md"
-Cohesion: 0.18
-Nodes (10): Complete the link from the sign-in page with a password prompt, Decisions, Deferred: App Check, Goals / Non-Goals, Link Google from the account page as well, Migration Plan, Open Questions, Password minimum of eight, enforced in the client and on the server (+2 more)
+Cohesion: 0.17
+Nodes (11): Complete the link from the sign-in page with a password prompt, Context, Decisions, Deferred: App Check, Goals / Non-Goals, Link Google from the account page as well, Migration Plan, Open Questions (+3 more)
 
 ### Community 197 - "Requirement: Validate bag name length"
 Cohesion: 0.18
@@ -1568,16 +1559,16 @@ Cohesion: 0.20
 Nodes (9): Component Architecture (CRITICAL), Core Principles, Creating a New Rule, Impact Levels, Implementation Patterns (MEDIUM), React Composition Patterns, Rules, State Management (HIGH) (+1 more)
 
 ### Community 208 - "React Best Practices"
-Cohesion: 0.20
-Nodes (9): 4.1 Deduplicate Global Event Listeners, 4.2 Use Passive Event Listeners for Scrolling Performance, 4.3 Use SWR for Automatic Deduplication, 4.4 Version and Minimize localStorage Data, 4. Client-Side Data Fetching, Abstract, React Best Practices, References (+1 more)
+Cohesion: 0.09
+Nodes (21): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until Needed, 1.3 Dependency-Based Parallelization, 1.4 Prevent Waterfall Chains in API Routes, 1.5 Promise.all() for Independent Operations, 1.6 Strategic Suspense Boundaries, 1. Eliminating Waterfalls, 4.1 Deduplicate Global Event Listeners (+13 more)
 
 ### Community 209 - "Sections"
 Cohesion: 0.20
 Nodes (9): 1. Eliminating Waterfalls (async), 2. Bundle Size Optimization (bundle), 3. Server-Side Performance (server), 4. Client-Side Data Fetching (client), 5. Re-render Optimization (rerender), 6. Rendering Performance (rendering), 7. JavaScript Performance (js), 8. Advanced Patterns (advanced) (+1 more)
 
-### Community 210 - "app/layout.tsx"
-Cohesion: 0.24
-Nodes (7): inter, jakarta, jetbrains, metadata, RootLayout(), Toaster(), ToasterProps
+### Community 210 - "auth-provider.tsx"
+Cohesion: 0.10
+Nodes (21): inter, jakarta, jetbrains, metadata, RootLayout(), accountMocks, replace, resolveMfa (+13 more)
 
 ### Community 211 - "Cloud Firestore on Android (Kotlin)"
 Cohesion: 0.20
@@ -1684,8 +1675,8 @@ Cohesion: 0.22
 Nodes (8): 1. Initialization, 2. Decision Framework: Pipelines vs. Standard Queries, 3. Pipeline Examples, 4. Real-Time Listener & Document Operations, Full-Text Search, Relational Joins Pattern, Rules & Accountability, Web SDK Usage (Enterprise Native Mode)
 
 ### Community 238 - "trip/page.test.tsx"
-Cohesion: 0.22
-Nodes (5): bag, libraryBag, libraryItem, router, trip
+Cohesion: 0.09
+Nodes (18): bag, libraryBag, libraryItem, router, trip, setBagParent(), ReusableBag, TripBag (+10 more)
 
 ### Community 239 - ".claude/skills/firebase-auth-basics/SKILL.md"
 Cohesion: 0.22
@@ -1867,29 +1858,29 @@ Nodes (6): 1. Async Client Components Are Invalid, 2. Non-Serializable Props to 
 Cohesion: 0.29
 Nodes (6): Detection, Edge Runtime, Node.js Runtime (Default), Runtime Selection, Use Node.js Runtime by Default, When to Use Each
 
-### Community 285 - "1. Eliminating Waterfalls"
-Cohesion: 0.29
-Nodes (7): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until Needed, 1.3 Dependency-Based Parallelization, 1.4 Prevent Waterfall Chains in API Routes, 1.5 Promise.all() for Independent Operations, 1.6 Strategic Suspense Boundaries, 1. Eliminating Waterfalls
+### Community 285 - "export-pdf-dialog.test.tsx"
+Cohesion: 0.25
+Nodes (3): PdfExporter, base, Harness()
 
 ### Community 286 - "2. Bundle Size Optimization"
 Cohesion: 0.29
 Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
 
-### Community 287 - "UserProfile"
-Cohesion: 0.29
-Nodes (5): 5.4 Don't Define Components Inside Components, Don't Define Components Inside Components, 5.4 Don't Define Components Inside Components, Don't Define Components Inside Components, UserProfile
+### Community 287 - "2026-09-20-destination-facts/tasks.md"
+Cohesion: 0.25
+Nodes (7): 1. Reference data and migration, 2. Data access and domain types, 3. Timezone resolution and formatting, 4. Plug assets, 5. Destination info component, 6. Surfaces, 7. Verification
 
-### Community 288 - ".getBoundingClientRect"
-Cohesion: 0.29
-Nodes (4): 7.1 Avoid Layout Thrashing, Avoid Layout Thrashing, 7.1 Avoid Layout Thrashing, Avoid Layout Thrashing
+### Community 288 - "2026-09-15-find-items/tasks.md"
+Cohesion: 0.33
+Nodes (5): 1. Database, 4. Search and location helpers, 5. UI - item library, 6. UI - trip view, 7. Verification
 
 ### Community 289 - "Common Patterns"
 Cohesion: 0.29
 Nodes (7): Common Patterns, Composing Shared Elements with List Identity, Enter/Exit, Force Re-Enter with `key`, Layout Displacement Morph, List Reorder, Suspense Fallback to Content
 
-### Community 290 - "sign-in/page.test.tsx"
-Cohesion: 0.29
-Nodes (6): accountMocks, replace, resolveMfa, signIn, signInWithGoogle, signUp
+### Community 290 - "Transition Types"
+Cohesion: 0.50
+Nodes (4): `router.back()` and Browser Back Button, Shared Element Readiness, Transition Types, Types and Suspense
 
 ### Community 291 - "Flutter Setup for Firebase AI Logic"
 Cohesion: 0.29
@@ -1946,10 +1937,6 @@ Nodes (7): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until 
 ### Community 304 - "2. Bundle Size Optimization"
 Cohesion: 0.29
 Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
-
-### Community 305 - "Common Patterns"
-Cohesion: 0.29
-Nodes (7): Common Patterns, Composing Shared Elements with List Identity, Enter/Exit, Force Re-Enter with `key`, Layout Displacement Morph, List Reorder, Suspense Fallback to Content
 
 ### Community 306 - "changes"
 Cohesion: 0.29
@@ -2131,14 +2118,6 @@ Nodes (5): 1. Component Architecture (architecture), 2. State Management (state)
 Cohesion: 0.33
 Nodes (5): Installation, React View Transitions Skill, Resources, Skill Structure, What This Skill Covers
 
-### Community 351 - "addBagItem"
-Cohesion: 0.47
-Nodes (6): handleAddContent(), handleRemoveContent(), addBagItem(), listAllBagItems(), listBagContents(), removeBagItem()
-
-### Community 352 - "validateEmail"
-Cohesion: 0.40
-Nodes (6): handleSubmit(), handleOpenChange(), handleSubmit(), reset(), sendPasswordReset(), validateEmail()
-
 ### Community 353 - "App Check Debug Tokens for Local Development & CI/CD"
 Cohesion: 0.33
 Nodes (6): App Check, App Check Debug Tokens for Local Development & CI/CD, CI/CD Pipelines (Pre-Provisioned), Local Development (Auto-Generated), Remote Config, Security & Production
@@ -2179,10 +2158,6 @@ Nodes (5): Installation, React View Transitions Skill, Resources, Skill Structur
 Cohesion: 0.33
 Nodes (6): migrate, environment, if, needs, runs-on, steps
 
-### Community 363 - "category-icons.ts"
-Cohesion: 0.53
-Nodes (4): CATEGORY_ICON_FALLBACK, CATEGORY_ICONS, categoryIcon(), ITEM_CATEGORIES
-
 ### Community 364 - "Requirement: User can link a social sign-in provider"
 Cohesion: 0.33
 Nodes (5): ADDED Requirements, Requirement: User can link a social sign-in provider, Scenario: Google already linked, Scenario: Google credential belongs to another account, Scenario: Link Google
@@ -2202,10 +2177,6 @@ Nodes (5): ADDED Requirements, Requirement: Validate packing list name length, S
 ### Community 368 - "Requirement: Validate trip name length"
 Cohesion: 0.33
 Nodes (5): ADDED Requirements, Requirement: Validate trip name length, Scenario: Accept a name at the maximum length, Scenario: Reject an over-long name written directly to the database, Scenario: Reject an over-long trip name
-
-### Community 369 - "2026-09-23-library-quick-actions/proposal.md"
-Cohesion: 0.33
-Nodes (5): Capabilities, Modified Capabilities, New Capabilities, What Changes, Why
 
 ### Community 370 - "Requirement: Add an item to a trip from the library"
 Cohesion: 0.33
@@ -2239,10 +2210,6 @@ Nodes (4): 1. Install and Verify Plugins, 2. Restart and Verify Connection, Clau
 Cohesion: 0.40
 Nodes (4): 1. Install and Verify Firebase Skills, 2. Configure and Verify Firebase MCP Server, 3. Restart and Verify Connection, Cursor Setup
 
-### Community 380 - "8. Advanced Patterns"
-Cohesion: 0.40
-Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
-
 ### Community 381 - "Web Interface Guidelines"
 Cohesion: 0.40
 Nodes (4): Guidelines Source, How It Works, Usage, Web Interface Guidelines
@@ -2258,14 +2225,6 @@ Nodes (4): 1. Install and Verify Plugins, 2. Restart and Verify Connection, Clau
 ### Community 384 - "Cursor Setup"
 Cohesion: 0.40
 Nodes (4): 1. Install and Verify Firebase Skills, 2. Configure and Verify Firebase MCP Server, 3. Restart and Verify Connection, Cursor Setup
-
-### Community 386 - "React Best Practices"
-Cohesion: 0.40
-Nodes (4): Abstract, React Best Practices, References, Table of Contents
-
-### Community 387 - "4. Client-Side Data Fetching"
-Cohesion: 0.40
-Nodes (5): 4.1 Deduplicate Global Event Listeners, 4.2 Use Passive Event Listeners for Scrolling Performance, 4.3 Use SWR for Automatic Deduplication, 4.4 Version and Minimize localStorage Data, 4. Client-Side Data Fetching
 
 ### Community 388 - "8. Advanced Patterns"
 Cohesion: 0.40
@@ -2403,10 +2362,6 @@ Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
 Cohesion: 0.50
 Nodes (4): if, needs, runs-on, deploy
 
-### Community 426 - "2026-09-15-item-weight-and-bag-limits/tasks.md"
-Cohesion: 0.50
-Nodes (3): 1. Database, 4. UI, 5. Verification
-
 ### Community 427 - "2026-09-23-refine-trip-surfaces/proposal.md"
 Cohesion: 0.50
 Nodes (3): Impact, What Changes, Why
@@ -2499,10 +2454,6 @@ Nodes (4): Requirement: Shared view shows the departure countdown, Scenario: Cou
 Cohesion: 0.50
 Nodes (4): Requirement: View a shared packing list without signing in, Scenario: Read-only, Scenario: Signed-in visitor, Scenario: Valid link
 
-### Community 453 - "reset"
-Cohesion: 0.67
-Nodes (3): handleOpenChange(), handleSubmit(), reset()
-
 ### Community 455 - "Requirement: User can reach their account page"
 Cohesion: 0.67
 Nodes (3): Requirement: User can reach their account page, Scenario: Open the account page, Scenario: Unauthenticated access blocked
@@ -2593,17 +2544,17 @@ Nodes (3): Requirement: Shared view reflects current data, Scenario: No automati
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `UserProfile` connect `UserProfile` to `lib/types.ts`, `data.ts`, `personal-info-card.tsx`, `data-card.tsx`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `UserProfile` connect `5. Re-render Optimization` to `trip/page.tsx`, `data.ts`, `react`, `trip/page.test.tsx`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `trip/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.056679151061173536 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `trip/page.tsx`, `lib/types.ts`, `data-grid.test.tsx`, `Button`, `header.tsx`, `rules.ts`, `SharesView`, `package.json`, `@testing-library/react`, `destination-info.tsx`, `data.ts`, `sign-in/page.test.tsx`, `trip-pdf.tsx`, `auth-provider.tsx`, `helpers.ts`, `data.test.ts`, `SignInPage`, `account.ts`, `bag-icons.ts`, `category-icons.ts`, `trip/page.test.tsx`, `vitest.setup.ts`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+  _Cohesion score 0.045688178183894916 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `trip/page.tsx`, `lib/types.ts`, `data-grid.test.tsx`, `cn`, `header.tsx`, `bags/page.tsx`, `rules.ts`, `SharesView`, `trips/page.tsx`, `package.json`, `@testing-library/react`, `destination-info.tsx`, `data.ts`, `export-pdf-dialog.test.tsx`, `validateName`, `trip-pdf.tsx`, `auth-provider.tsx`, `helpers.ts`, `SignInPage`, `react`, `account.ts`, `bag-icons.ts`, `auth-provider.tsx`, `trip/page.test.tsx`, `vitest.setup.ts`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Should `lib/types.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05994710549515134 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `cn` to `trip/page.tsx`, `lib/types.ts`, `data-grid.test.tsx`, `Button`, `header.tsx`, `bags/page.tsx`, `chart.tsx`, `react`, `trips/page.tsx`, `data-card.tsx`, `personal-info-card.tsx`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _Cohesion score 0.1081277213352685 - nodes in this community are weakly interconnected._
+- **Why does `currentUser()` connect `account.ts` to `.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md`, `.claude/skills/vercel-react-best-practices/rules/server-hoist-static-io.md`, `auth-provider.tsx`, `SignInPage`, `AccountCard`, `3. Server-Side Performance`, `3. Server-Side Performance`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Should `data-grid.test.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.057512797350195724 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06590151795631248 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.05621621621621622 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05163511187607573 - nodes in this community are weakly interconnected._
