@@ -3,9 +3,10 @@ import { z } from "zod";
 // Public client configuration. These values ship to the browser and are not
 // secrets: the Firebase web API key is an identifier, and the Supabase
 // publishable key is gated by RLS. Values are environment-driven via
-// NEXT_PUBLIC_* so a build can target a non-production backend; when a value is
+// NEXT_PUBLIC_* so a build can target a different backend; when a value is
 // absent the committed default below is used, so no local env file is required
-// for a normal production build. Invalid values fail fast at load.
+// for a normal build. The defaults point at the dev projects. Invalid values
+// fail fast at load.
 const publicConfigSchema = z.object({
   firebase: z.object({
     apiKey: z.string().min(1),

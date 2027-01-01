@@ -92,7 +92,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The development server uses the committed production defaults for Firebase and Supabase, so no environment file is required to start.
+Open [http://localhost:3000](http://localhost:3000). The development server uses the committed defaults for Firebase and Supabase, which point at the dev projects, so no environment file is required to start. Local runs therefore use dev data.
 
 To point the app at the local Supabase stack instead, start it and use the values from `.env.test`:
 
@@ -119,7 +119,7 @@ npm run build
 
 ## Configuration
 
-Public client configuration is environment-driven and validated at startup. When a value is unset, the committed default in `lib/public-config.ts` is used, so a normal production build needs no environment file.
+Public client configuration is environment-driven and validated at startup. When a value is unset, the committed default in `lib/public-config.ts` is used, so a normal build needs no environment file.
 
 | Variable | Purpose |
 | --- | --- |
@@ -142,7 +142,7 @@ Tests are split by the environment they need, and all of them run in CI.
 | `npm run test:watch` | Unit tests in watch mode |
 | `npm run test:coverage` | Unit tests with coverage, enforced at a ratcheting threshold |
 | `npm run test:integration` | Data access against the local Supabase stack, including RLS |
-| `npm run test:smoke` | Production smoke test of the Firebase-to-Supabase bridge |
+| `npm run test:smoke` | Smoke test of the Firebase-to-Supabase bridge against the deployed environment |
 | `npm run test:e2e` | Playwright tests against the production static build |
 
 Integration tests require the local stack and a schema built from migrations:
@@ -155,9 +155,9 @@ npm run test:integration
 
 The integration suite proves that a second user can never read or write another user's rows.
 
-The smoke test is the only test that touches production. It runs after deploy, verifies the identity bridge, and cleans up after itself.
+The smoke test is the only test that touches a deployed environment. It runs after deploy, verifies the identity bridge, and cleans up after itself.
 
-End-to-end tests run against the built output. The public and authentication-gating tests are unauthenticated and write no production data. The authenticated critical path is gated behind `E2E_AUTH=1` and runs against the deployed backend in CI.
+End-to-end tests run against the built output. The public and authentication-gating tests are unauthenticated and write no data. The authenticated critical path is gated behind `E2E_AUTH=1` and runs against the deployed backend in CI.
 
 Run the full local verification:
 
@@ -168,7 +168,7 @@ npm run verify:all   # verify, then end-to-end tests
 
 ## Database
 
-Schema changes are versioned SQL migrations in `supabase/migrations/`. Migrations are applied to production by CI behind the protected `production` environment, before the application is deployed. Never edit an applied migration; add a new one.
+Schema changes are versioned SQL migrations in `supabase/migrations/`. CI applies new migrations to the `dev` environment when they merge to `develop`, before the application is deployed. Production migrations are not set up yet. Never edit an applied migration; add a new one.
 
 ```bash
 npm run supabase:start   # start the local stack
@@ -182,10 +182,12 @@ Every table is protected by Row Level Security. Ownership is derived from the au
 
 Deployment is fully automated by GitHub Actions in `.github/workflows/pipeline.yml`. Developers do not deploy from a local machine.
 
-1. On every pull request and on `main`, the pipeline runs type-check, lint and formatting, unit tests with coverage, integration tests against an ephemeral Supabase stack, the build, the bundle secret check, secret scanning, dependency review and end-to-end tests.
-2. On `main`, the pipeline detects migration changes and applies them to production behind the protected environment.
-3. Firebase Hosting and Firebase Functions are deployed from the build artifact.
-4. A production smoke test verifies the Firebase-to-Supabase identity bridge and cleans up after itself, followed by the authenticated end-to-end flow.
+1. On every pull request and on pushes to `develop`, the pipeline runs type-check, lint and formatting, unit tests with coverage, integration tests against an ephemeral Supabase stack, the build, the bundle secret check, secret scanning, dependency review, CodeQL and end-to-end tests.
+2. On `develop`, the pipeline detects migration changes and applies them to the dev environment.
+3. On `develop`, Firebase Hosting and Firebase Functions are deployed to the dev environment from the build artifact.
+4. A smoke test verifies the Firebase-to-Supabase identity bridge on dev and cleans up after itself, followed by the authenticated end-to-end flow.
+
+Production deployment is not set up yet. `main` runs the checks but does not deploy. The environment and secret details are in [docs/ci-and-environments.md](docs/ci-and-environments.md).
 
 No deployment tooling is run manually, and no credentials live in the repository. Client configuration is environment-driven; genuine secrets are held in GitHub Actions secrets.
 
