@@ -77,6 +77,61 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@v4
 
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v4
+
+  semgrep:
+    runs-on: ubuntu-latest
+    # Non-blocking for now: findings are reported but do not fail the pipeline.
+    # Remove continue-on-error once the first findings are reviewed (see openspec change add-security-scanning-ci).
+    continue-on-error: true
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v7
+      - run: semgrep scan --config p/default --error
+
+  zap-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Serve static export on localhost:3000
+        run: nohup npx --yes serve@14 -s out -l 3000 > serve.log 2>&1 &
+      - name: Wait for local server
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000 > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat serve.log
+          exit 1
+      # Non-blocking for now: fail_action is false, so ZAP alerts are reported but do not fail the pipeline.
+      # Set fail_action to true once the findings are reviewed (see openspec change add-security-scanning-ci).
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target: http://localhost:3000
+          fail_action: false
+          allow_issue_writing: false
+
   build:
     runs-on: ubuntu-latest
     steps:
