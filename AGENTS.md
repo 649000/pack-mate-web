@@ -96,7 +96,7 @@ When you change the pipeline, an environment or a secret, update [docs/ci-and-en
 * **Hosting:** Firebase Hosting. Firebase Functions only when a server is genuinely required. Currently that is one Auth blocking function that sets the `authenticated` role claim for Supabase.
 * **Public config:** `NEXT_PUBLIC_*` values, validated in `lib/public-config.ts`. Only public client configuration belongs here.
 * **Database:** relational and explicit. Do not introduce a document database for convenience. Every new table enables RLS and has explicit policies. Integration tests must show that a second user cannot read or write those rows.
-* **Migrations:** idempotent and backwards-compatible. Run `npx supabase db lint` on a new migration before merging (not yet in CI).
+* **Migrations:** idempotent and backwards-compatible. CI runs `supabase db lint` against the rebuilt local schema in the integration job, and it blocks merge.
 * **Cost:** prefer serverless, scale-to-zero defaults. Avoid long-lived listeners, polling, scheduled jobs, storage egress and egress-heavy AI calls. If a change could increase cost, call it out before implementing.
 
 ## Product and Domain

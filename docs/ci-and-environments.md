@@ -18,10 +18,10 @@ Until production exists, merges to `main` run CI but do not deploy.
 | Job | Blocks merge | Purpose |
 | :--- | :--- | :--- |
 | `typecheck`, `lint`, `unit`, `integration`, `build`, `e2e` | Yes | Core checks |
-| `security` | Yes | Gitleaks secret scan and dependency review |
+| `security` | Yes | Gitleaks secret scan and dependency review. Also runs `npm run check:audit`, report only |
 | `codeql` | Yes | Static analysis (JavaScript and TypeScript) |
-| `semgrep` | No | Static analysis for insecure patterns. Non-blocking until findings are reviewed |
-| `zap-baseline` | No | ZAP baseline scan of the local static build. Non-blocking until findings are reviewed |
+| `semgrep` | No | Static analysis for insecure patterns. Passes with no findings. Non-blocking by policy until it has run clean for a while |
+| `zap-baseline` | No | ZAP baseline scan of the local static build. Scans about 31 URLs. Reports six warning types and never fails on alerts |
 | `migrate` | Yes, on `develop` | Applies migrations to the `dev` Supabase project when `supabase/migrations/` changes |
 | `deploy` | Yes, on `develop` | Deploys hosting and functions to `dev`, then runs the smoke test and the authenticated end-to-end test |
 
@@ -45,10 +45,10 @@ Nothing is stored at repository level. Each environment holds its own values.
 ## Known gaps
 
 - The build reads the defaults in `lib/public-config.ts`, not the environment's variables. Those defaults point at the dev projects, so production builds need fixing before production exists.
-- `supabase db lint` is not run in CI.
-- `npm run check:audit` is not run in CI.
-- ZAP's reachability from its container (`localhost:3000`) has not been confirmed in a real run.
-- The Semgrep and ZAP findings have not been reviewed, so those jobs remain non-blocking.
+- `npm run check:audit` reports 2 critical and 8 high advisories in production dependencies. The critical ones are in `next` 16.0.0 to 16.4.4, and fixing them needs a Next.js upgrade. The step is report-only until then.
+- ZAP reports six header warnings: missing anti-clickjacking header, `X-Content-Type-Options`, Content Security Policy, cacheable content, Permissions-Policy and Cross-Origin-Embedder-Policy. Adding headers in `firebase.json` is the fix, but a strict CSP can break Google sign-in, so it needs testing first.
+- `w9jds/firebase-action` is a third-party action that deploys Functions with the service account. Replacing it with the Firebase CLI is not yet done.
+- Actions are pinned to commit SHAs, so they will not update automatically. Nothing is set up to keep them current.
 
 ## Setting up production
 
