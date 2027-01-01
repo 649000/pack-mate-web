@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2027-01-02
+goal: Deploy develop to dev and tagged main to prod with approval
+skip_specs: true
