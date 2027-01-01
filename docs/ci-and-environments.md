@@ -27,7 +27,7 @@ Until production exists, merges to `main` run CI but do not deploy.
 
 ## Branch rules
 
-Both `main` and `develop` are protected by repository rulesets. Each requires a pull request, squash merge, and the blocking checks above. Approvals are set to 0, since GitHub does not let you approve your own PR.
+Both `main` and `develop` are protected by repository rulesets. Each requires a pull request and the blocking checks above, and allows squash or merge commits. Squash `feature/*` pull requests. Use a merge commit for `release/*`, `hotfix/*` and back-merges into `develop`, so that `main` and `develop` keep a shared history. GitHub does not enforce this choice. Approvals are set to 0, since GitHub does not let you approve your own PR.
 
 ## Secrets and variables
 
