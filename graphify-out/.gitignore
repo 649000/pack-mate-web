@@ -1,0 +1,7 @@
+# Local build caches and the HTML viewer; the graph itself is committed.
+cache/
+manifest.json
+graph.html
+.graphify_build_state.json
+.graphify_partition_cache.json
+.graphify_labels.pending.json
