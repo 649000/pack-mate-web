@@ -59,8 +59,6 @@ Setup steps are in [README.md](README.md#getting-started). Two things matter for
 
 ### Before changing code
 
-### Before changing code
-
 1. Read the existing implementation and the relevant `openspec/specs/` capability.
 2. Choose the smallest change that satisfies the requirement, and follow existing conventions.
 3. Update the OpenSpec change before implementing any behaviour change. Use `openspec new change "<name>"`, never create change folders by hand.

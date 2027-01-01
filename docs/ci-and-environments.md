@@ -56,6 +56,6 @@ When the production Firebase and Supabase projects exist:
 1. Add the variables and secrets to the `production` environment, using the same names as `dev`.
 2. Set the `production` environment to deploy only from version tags on `main`.
 3. Split the `deploy` and `migrate` jobs so production runs on tags after approval.
-4. Update this doc and the "Environments" section of AGENTS.md.
+4. Update this doc, including the Environments table above.
 
 The detailed plan is in the OpenSpec change `adopt-gitflow-environments`.
