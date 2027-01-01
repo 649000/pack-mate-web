@@ -1,5 +1,11 @@
 @AGENTS.md
 
+Claude Code-specific guidance. The shared project rules live in AGENTS.md.
+
+## Claude Code hooks
+
+`.claude/hooks/` format and lint each edited file, and block edits to generated output, `.env*` files and applied migrations. Do not work around them.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

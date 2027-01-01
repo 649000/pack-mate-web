@@ -1,4 +1,4 @@
-# AGENTS.md
+# Pack Mate Agent Guide
 
 ## Project Overview
 
@@ -17,18 +17,34 @@ The core concept is:
 
 The product should remain simple and consumer-focused. Do not introduce enterprise concepts unless explicitly requested.
 
+## Non-Negotiable Rules
+
+* No `any` or `@ts-ignore`. Use `unknown` with runtime parsing for dynamic data.
+* No untested code. Every behaviour change or bug fix comes with unit or integration tests.
+* No TODO comments or placeholder responses in committed code.
+* No hard-coded secrets, API keys or tokens, and no `|| '...'` fallbacks on secret values.
+* No Next.js API routes (`app/api/*`) and no server-action mutations. The app is a static export.
+* Check `openspec/` before creating modules or changing schemas.
+* Do not edit generated output, `.env*` files or applied migrations. Add a new migration instead.
+
 ## Commands
 
 Run from the repository root. Node 24 and npm are required.
 
-* Daily loop: `npm run dev` for the app, `npm run verify` before every commit (typecheck, lint, format check, unit tests, build, bundle check).
-* Unit tests: `npm test`. Coverage: `npm run test:coverage`.
-* Database: `npm run supabase:start` first, then `npm run test:integration`. Run it after any migration, RLS or data-access change. `npm run supabase:reset` rebuilds the local schema from migrations.
-* End-to-end: `npm run test:e2e` after UI changes. Authenticated flows need `E2E_AUTH=1` and run only against the deployed backend.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the app locally |
+| `npm run verify` | Typecheck, lint, format check, unit tests, build and bundle check. Run before every commit |
+| `npm test` | Unit tests |
+| `npm run test:coverage` | Unit tests with coverage |
+| `npm run supabase:start` | Start the local Supabase stack. Required before integration tests |
+| `npm run test:integration` | Integration and RLS tests. Run after any migration, RLS or data-access change |
+| `npm run supabase:reset` | Rebuild the local schema from migrations |
+| `npm run test:e2e` | End-to-end tests. Run after UI changes |
+
+* Authenticated flows need `E2E_AUTH=1` and run only against the deployed backend.
 * Never run `firebase deploy`. Deployment happens in GitHub Actions.
 * Reference for Next.js 16 APIs: `node_modules/next/dist/docs/`. Read it before writing Next.js code.
-
-Claude Code hooks (`.claude/hooks/`) format and lint each edited file, and block edits to generated output, `.env*` files and applied migrations. Do not work around them. Add a new migration instead of editing an existing one.
 
 ## Product Principles
 
@@ -72,6 +88,8 @@ Use existing shadcn/ui components rather than creating custom equivalents when a
 
 Prefer composition of small components over large monolithic components.
 
+The app is a static export: `next.config.ts` sets `output: "export"`. Do not add API routes or server actions.
+
 ### Backend
 
 The MVP has no custom backend.
@@ -100,6 +118,13 @@ Keep Firebase and Supabase usage as cheap as possible. Avoid code or configurati
 
 Deployment runs through GitHub Actions, not from a developer machine.
 
+Environments (target state; the pipeline does not do this yet, see openspec change `adopt-gitflow-environments`):
+
+* **dev**: deploys automatically on every merge to `develop`. Uses its own Firebase and Supabase projects.
+* **prod**: deploys a version tag on `main`, after approval from the protected `production` GitHub environment. Uses its own Firebase and Supabase projects.
+* Nothing deploys from a feature branch.
+* Migrations are applied to an environment before the app deploy to that environment.
+
 * CI runs on pull requests and on `main`: type-check, lint and formatting, unit tests with coverage, integration tests, the build, the bundle check, secret scanning and dependency review, and end-to-end tests.
 * Integration tests run against an ephemeral local Supabase stack and must pass before deployment.
 * Database migrations are versioned and applied by CI behind the protected `production` environment, before the app deploy.
@@ -126,11 +151,11 @@ The application uses a relational PostgreSQL database.
 
 Keep domain relationships explicit and relational.
 
+Migrations must be idempotent and backwards-compatible. Run `npx supabase db lint` on a new migration before merging. CI does not run it yet.
+
 Do not introduce a document database merely for convenience.
 
 ## Domain Model
-
-The primary concepts are:
 
 There are two layers:
 
@@ -249,9 +274,30 @@ Do not add client-side state or `"use client"` unnecessarily.
 * Avoid arbitrary custom CSS unless Tailwind/shadcn cannot reasonably achieve the requirement.
 * Maintain consistent spacing, typography and responsive behaviour.
 
+### Naming
+
+* Files and directories: `kebab-case` (e.g. `packing-list.tsx`, `use-packing-list.ts`).
+* React components and TypeScript types: `PascalCase` (e.g. `PackingList`, `PackingItem`).
+* Functions, hooks and variables: `camelCase` (e.g. `usePackingList`, `isPacked`).
+* Constants: `UPPER_SNAKE_CASE`.
+* Database tables and columns: `snake_case`.
+
+### Locale and Formatting
+
+Pack Mate targets Singapore first.
+
+* **Spelling**: British English (`en-GB`) in UI copy, error messages and code comments (e.g. *analyse*, *authorise*, *colour*, *centre*).
+* **Dates**: display as `DD/MM/YYYY` or `DD MMM YYYY`. Never show `MM/DD/YYYY`. Store dates as ISO 8601 (`YYYY-MM-DD`) and timestamps as UTC.
+* **Timezone**: use `Asia/Singapore` for date logic that has no user-specified timezone.
+* **Currency**: `SGD`, displayed with the `S$` prefix and a comma thousands separator (e.g. `S$ 2,400.00`).
+* **Phone numbers**: 8 digits with the `+65` prefix (e.g. `+65 9123 4567`).
+* **Postal codes**: 6 digits (`^\d{6}$`).
+* Keep formatting in one shared helper rather than repeating it in components.
+
 ## API Principles
 
 * Data access uses Supabase PostgREST; first-party calls are not required to be REST/OpenAPI.
+* Keep Supabase queries in data-access modules (currently `lib/data.ts`), never inside components.
 * Public or external APIs (if any) should be RESTful, predictable, and documented with OpenAPI.
 * Validate input at the boundary.
 * Never trust client-provided ownership information.
@@ -273,11 +319,24 @@ Security is a first-class requirement.
 * Never commit secrets.
 * Never hard-code credentials.
 * Never expose server-side secrets to the browser.
+* `NEXT_PUBLIC_*` variables may hold only public client configuration (Firebase web config, Supabase anon key). Never put a `service_role` key or Firebase Admin credentials in frontend code or bundles.
+* `.env.example` holds placeholders only. Never commit real `.env*` files.
 * Validate all external input.
 * Enforce authentication and authorisation server-side.
 * Use parameterised database queries.
 * Do not log access tokens, passwords or sensitive personal information.
-* Follow least-privilege principles for AWS resources.
+* Follow least-privilege principles for Firebase and Supabase resources.
+
+### Static and Dynamic Analysis
+
+These run in CI on every pull request. CodeQL, Gitleaks and dependency review block merges. Semgrep and the ZAP baseline scan are non-blocking until their findings are reviewed.
+
+* **CodeQL**: static analysis for JavaScript and TypeScript. Blocking.
+* **Semgrep**: static analysis for insecure patterns and insecure database access. Non-blocking.
+* **Gitleaks**: secret scanning. Blocking.
+* **Dependency review**: checks dependency changes in pull requests. Blocking. Requires the repository's dependency graph to be enabled.
+* **OWASP ZAP baseline scan**: runs against the local static build to check security headers, cross-site scripting and cookie settings. Non-blocking.
+* **Dependency audit**: run `npm run check:audit` locally. It is not part of CI yet.
 
 ## Dependencies
 
@@ -356,7 +415,7 @@ Do not consider a feature complete merely because the happy path works.
 Automate testing as much as possible. Every meaningful behaviour change should come with tests.
 
 * Unit-test domain logic and validation (Vitest).
-* Integration-test data access against an ephemeral local Supabase stack, including RLS: a second user must never read or write another user's rows. Run `npm run supabase:start` first, then `npm run test:integration`.
+* Integration-test data access against an ephemeral local Supabase stack, including RLS: a second user must never read or write another user's rows. Use the commands in Commands above.
 * The local stack does not verify third-party Firebase tokens, so integration tests mint local identity tokens. The Firebase-to-Supabase bridge is verified by the production smoke (`npm run test:smoke`), which is the only test that touches production and must clean up after itself.
 * End-to-end tests run against the production static build; the authenticated flow is gated behind `E2E_AUTH=1` and runs against the deployed backend after deploy.
 * Cover normal behaviour, validation failures, authentication failures, authorisation failures, empty states and important edge cases.
@@ -366,9 +425,20 @@ Automate testing as much as possible. Every meaningful behaviour change should c
 
 ## Git
 
+### Branching (Gitflow)
+
+* `main`: production. Only `release/*` and `hotfix/*` branches merge into it. Each merge is tagged with a version (`vX.Y.Z`).
+* `develop`: integration branch. Deploys to dev.
+* `feature/*`: branch from `develop`. Merge back into `develop` through a PR.
+* `release/*`: branch from `develop` when preparing a release. Fixes only. Merge into `main` with a tag, then back into `develop`.
+* `hotfix/*`: branch from `main` for an urgent production fix. Merge into `main` with a tag, then into `develop`.
+* Never commit directly to `main` or `develop`.
+
+### Commits
+
 Keep changes focused.
 
-Prefer small, logically coherent commits.
+Prefer small, logically coherent commits, written as Conventional Commits (e.g. `feat(app): add packing list sharing`, `fix(supabase): tighten item RLS`, `test(e2e): cover trip duplication`, `chore(ci): pin node version`).
 
 Do not:
 
